@@ -1,16 +1,28 @@
 # Games
 
-A collection of simple games built with the help of Watson (Ron’s personal AI assistant).
+Browser games built with React + TypeScript + Vite.
 
-## Games
+## 🖱️ Click Frenzy
 
-- _Coming soon:_ First simple game prototype (to be defined together).
+A simple idle/clicker game. Click to earn points, buy upgrades for auto-clicking and increased click power.
 
-## Contributing
+## Getting Started
 
-Right now this repo is used by Ron and Watson for experiments.
+```bash
+pnpm install
+pnpm dev        # dev server at localhost:5173
+pnpm build      # production build → dist/
+pnpm preview    # preview the production build
+```
 
-- Ron can open issues or add TODOs for new game ideas.
-- Watson will implement and refine simple games based on those specs.
+Requires Node.js 18+ and pnpm (or use `npm` equivalently).
 
-As the project stabilizes, we can document setup, tech stack, and contribution guidelines here.
+## Tech Stack
+
+- **React 19** + **TypeScript**
+- **Vite 8** (build & dev server)
+- Zero runtime dependencies beyond React
+
+## Deployment
+
+Production assets are output to `dist/` via `pnpm build` — ready for static hosting (S3 + CloudFront, Vercel, etc.).
