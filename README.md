@@ -26,3 +26,7 @@ Requires Node.js 18+ and pnpm (or use `npm` equivalently).
 ## Deployment
 
 Production assets are output to `dist/` via `pnpm build` — ready for static hosting (S3 + CloudFront, Vercel, etc.).
+
+---
+
+*Maintained by Ron — with a little help from Watson 🤖*
