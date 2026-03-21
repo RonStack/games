@@ -1,17 +1,20 @@
 import { useState } from "react";
+import Breakout from "./games/Breakout";
 import ClickFrenzy from "./games/ClickFrenzy";
 import Snake from "./games/Snake";
 
-type Game = "click-frenzy" | "snake" | null;
+type Game = "click-frenzy" | "snake" | "breakout" | null;
 
 const GAMES = [
   { id: "snake" as const, title: "🐍 Snake", desc: "Classic snake — neon edition" },
   { id: "click-frenzy" as const, title: "🖱️ Click Frenzy", desc: "Idle clicker with upgrades" },
+  { id: "breakout" as const, title: "🧱 Breakout", desc: "Brick breaker arcade classic" },
 ];
 
 export default function App() {
   const [active, setActive] = useState<Game>(null);
 
+  if (active === "breakout") return <Breakout onBack={() => setActive(null)} />;
   if (active === "click-frenzy") return <ClickFrenzy onBack={() => setActive(null)} />;
   if (active === "snake") return <Snake onBack={() => setActive(null)} />;
 
