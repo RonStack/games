@@ -2,6 +2,18 @@
 
 Browser games built with React + TypeScript + Vite.
 
+## 🧠 Memory Match
+
+Neon-flavored card flip puzzle. Pair every icon in as few moves as possible while the timer tracks your best run.
+
+## 🐍 Snake
+
+Grid-based classic with neon styling, dynamic speed, and keyboard controls.
+
+## 🧱 Breakout
+
+Brick breaker arcade classic built with canvas rendering.
+
 ## 🖱️ Click Frenzy
 
 A simple idle/clicker game. Click to earn points, buy upgrades for auto-clicking and increased click power.

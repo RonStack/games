@@ -1,11 +1,13 @@
 import { useState } from "react";
 import Breakout from "./games/Breakout";
 import ClickFrenzy from "./games/ClickFrenzy";
+import MemoryMatch from "./games/MemoryMatch";
 import Snake from "./games/Snake";
 
-type Game = "click-frenzy" | "snake" | "breakout" | null;
+type Game = "click-frenzy" | "snake" | "breakout" | "memory-match" | null;
 
 const GAMES = [
+  { id: "memory-match" as const, title: "🧠 Memory Match", desc: "Flip cards to pair every icon" },
   { id: "snake" as const, title: "🐍 Snake", desc: "Classic snake — neon edition" },
   { id: "click-frenzy" as const, title: "🖱️ Click Frenzy", desc: "Idle clicker with upgrades" },
   { id: "breakout" as const, title: "🧱 Breakout", desc: "Brick breaker arcade classic" },
@@ -14,6 +16,7 @@ const GAMES = [
 export default function App() {
   const [active, setActive] = useState<Game>(null);
 
+  if (active === "memory-match") return <MemoryMatch onBack={() => setActive(null)} />;
   if (active === "breakout") return <Breakout onBack={() => setActive(null)} />;
   if (active === "click-frenzy") return <ClickFrenzy onBack={() => setActive(null)} />;
   if (active === "snake") return <Snake onBack={() => setActive(null)} />;
