@@ -3,10 +3,12 @@ import Breakout from "./games/Breakout";
 import ClickFrenzy from "./games/ClickFrenzy";
 import MemoryMatch from "./games/MemoryMatch";
 import Snake from "./games/Snake";
+import Wordle from "./games/Wordle";
 
-type Game = "click-frenzy" | "snake" | "breakout" | "memory-match" | null;
+type Game = "click-frenzy" | "snake" | "breakout" | "memory-match" | "wordle" | null;
 
 const GAMES = [
+  { id: "wordle" as const, title: "🟩 Wordle+", desc: "Daily five-letter puzzle" },
   { id: "memory-match" as const, title: "🧠 Memory Match", desc: "Flip cards to pair every icon" },
   { id: "snake" as const, title: "🐍 Snake", desc: "Classic snake — neon edition" },
   { id: "click-frenzy" as const, title: "🖱️ Click Frenzy", desc: "Idle clicker with upgrades" },
@@ -16,6 +18,7 @@ const GAMES = [
 export default function App() {
   const [active, setActive] = useState<Game>(null);
 
+  if (active === "wordle") return <Wordle onBack={() => setActive(null)} />;
   if (active === "memory-match") return <MemoryMatch onBack={() => setActive(null)} />;
   if (active === "breakout") return <Breakout onBack={() => setActive(null)} />;
   if (active === "click-frenzy") return <ClickFrenzy onBack={() => setActive(null)} />;

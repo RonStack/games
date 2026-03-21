@@ -2,6 +2,10 @@
 
 Browser games built with React + TypeScript + Vite.
 
+## 🟩 Wordle+
+
+Wordle-style five-letter puzzle with synchronized daily words and timezone-aware resets.
+
 ## 🧠 Memory Match
 
 Neon-flavored card flip puzzle. Pair every icon in as few moves as possible while the timer tracks your best run.
