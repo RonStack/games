@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { WORDS } from "./wordleWords";
+import { VALID_GUESSES } from "./wordleValidGuesses";
 
 type GuessStatus = "correct" | "present" | "absent";
 type CellState = GuessStatus | "typing" | "empty";
@@ -193,7 +194,7 @@ export default function Wordle({ onBack }: { onBack: () => void }) {
       setMessage("Need 5 letters");
       return;
     }
-    if (!WORDS.includes(currentGuess)) {
+    if (!WORDS.includes(currentGuess) && !VALID_GUESSES.includes(currentGuess)) {
       setMessage("Not in word list");
       return;
     }
