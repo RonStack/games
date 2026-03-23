@@ -1,13 +1,15 @@
 import { useState } from "react";
+import Asteroids from "./games/Asteroids";
 import Breakout from "./games/Breakout";
 import ClickFrenzy from "./games/ClickFrenzy";
 import MemoryMatch from "./games/MemoryMatch";
 import Snake from "./games/Snake";
 import Wordle from "./games/Wordle";
 
-type Game = "click-frenzy" | "snake" | "breakout" | "memory-match" | "wordle" | null;
+type Game = "asteroids" | "click-frenzy" | "snake" | "breakout" | "memory-match" | "wordle" | null;
 
 const GAMES = [
+  { id: "asteroids" as const, title: "🚀 Asteroids", desc: "Blast rocks in deep space" },
   { id: "wordle" as const, title: "🟩 Wordle+", desc: "Daily five-letter puzzle" },
   { id: "memory-match" as const, title: "🧠 Memory Match", desc: "Flip cards to pair every icon" },
   { id: "snake" as const, title: "🐍 Snake", desc: "Classic snake — neon edition" },
@@ -18,6 +20,7 @@ const GAMES = [
 export default function App() {
   const [active, setActive] = useState<Game>(null);
 
+  if (active === "asteroids") return <Asteroids onBack={() => setActive(null)} />;
   if (active === "wordle") return <Wordle onBack={() => setActive(null)} />;
   if (active === "memory-match") return <MemoryMatch onBack={() => setActive(null)} />;
   if (active === "breakout") return <Breakout onBack={() => setActive(null)} />;

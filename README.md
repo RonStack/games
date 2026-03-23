@@ -2,6 +2,10 @@
 
 Browser games built with React + TypeScript + Vite.
 
+## 🚀 Asteroids
+
+Canvas-based arcade shooter. Rotate and thrust your ship, blast asteroids into smaller pieces, survive as long as possible. Large→medium→small splits with increasing points.
+
 ## 🟩 Wordle+
 
 Wordle-style five-letter puzzle with synchronized daily words and timezone-aware resets.
